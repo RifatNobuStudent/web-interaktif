@@ -1,0 +1,73 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: white;
+  text-align: center;
+}
+
+/* Judul */
+h1 {
+  margin-top: 20px;
+  font-size: 32px;
+  text-shadow: 0 0 10px #00f2ff;
+}
+
+/* Score */
+#score {
+  font-size: 20px;
+  margin-top: 10px;
+}
+
+/* Kotak */
+#box {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(45deg, #ff416c, #ff4b2b);
+  position: absolute;
+  top: 100px;
+  left: 100px;
+  border-radius: 15px;
+  cursor: pointer;
+
+  /* efek glow */
+  box-shadow: 0 0 15px #ff4b2b, 0 0 30px #ff416c;
+
+  /* animasi halus */
+  transition: all 0.3s ease;
+}
+
+/* Hover efek */
+#box:hover {
+  transform: scale(1.2) rotate(10deg);
+  box-shadow: 0 0 25px yellow, 0 0 50px orange;
+}
+
+/* Animasi klik */
+.clicked {
+  animation: bounce 0.3s;
+}
+
+@keyframes bounce {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.5); }
+  100% { transform: scale(1); }
+}
+
+/* Background animasi */
+body::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 10%, transparent 10%);
+  background-size: 50px 50px;
+  animation: moveBg 10s linear infinite;
+  z-index: -1;
+}
+
+@keyframes moveBg {
+  from { transform: translate(0,0); }
+  to { transform: translate(-50px,-50px); }
+}
